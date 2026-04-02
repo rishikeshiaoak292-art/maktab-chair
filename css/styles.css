@@ -1,0 +1,430 @@
+/*=========================================
+  CSS VARIABLES & RESET
+=========================================*/
+:root {
+  --primary-color: #1a1a1a; /* Dark Charcoal */
+  --secondary-color: #f7f5f0; /* Warm Off-White / Beige */
+  --accent-color: #c9a982; /* Muted Gold/Tan */
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --bg-color: #ffffff;
+  --cart-bg: #fdfbf7;
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
+  --font-family: 'Outfit', sans-serif;
+  --shadow-subtle: 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-hover: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*=========================================
+  TYPOGRAPHY & UTILITIES
+=========================================*/
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(3rem, 5vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.5rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid transparent;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/*=========================================
+  NAVIGATION
+=========================================*/
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(247, 245, 240, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: padding var(--transition-speed) ease;
+  padding: 1.5rem 0;
+}
+
+.navbar.scrolled {
+  padding: 1rem 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width var(--transition-speed) ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+
+/*=========================================
+  HERO SECTION
+=========================================*/
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem 2rem;
+  gap: 4rem;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-content h1 {
+  margin-bottom: 1.5rem;
+}
+
+.hero-content h1 span {
+  color: var(--accent-color);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  color: #666;
+}
+
+.hero-image {
+  flex: 1;
+  position: relative;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.hero-image img {
+  border-radius: var(--border-radius);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  transform: scale(0.95);
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1);
+}
+
+/*=========================================
+  FEATURES BANNER
+=========================================*/
+.features-banner {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-around;
+  padding: 4rem 2rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.feature {
+  text-align: center;
+  max-width: 250px;
+}
+
+.feature h3 {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.feature p {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/*=========================================
+  SHOP COLLECTION (PRODUCT GRID)
+=========================================*/
+.shop {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 3rem;
+}
+
+.product-card {
+  background: var(--bg-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-img-wrapper {
+  background-color: #f1f1f1; /* Soft background to contrast isolated images */
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.product-category {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+
+
+
+/*=========================================
+  ABOUT SECTION
+=========================================*/
+.about {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-content h2 {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.about-content p {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+/*=========================================
+  FOOTER
+=========================================*/
+.footer {
+  background-color: #111;
+  color: var(--text-light);
+  padding: 4rem 2rem 2rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h2 {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+  color: #888;
+}
+
+.footer h3 {
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.footer-links ul li, .footer-social ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a, .footer-social a {
+  color: #888;
+  transition: color var(--transition-speed) ease;
+}
+
+.footer-links a:hover, .footer-social a:hover {
+  color: var(--accent-color);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/*=========================================
+  ANIMATIONS & RESPONSIVE
+=========================================*/
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 8rem;
+  }
+  
+  .nav-links {
+    display: none; /* In a real app, implement a hamburger menu */
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+}
